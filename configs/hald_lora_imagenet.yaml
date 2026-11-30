@@ -1,0 +1,39 @@
+# HALD-LoRA best on ImageNet-LT, targets=[q,v,o] + SVD initialization
+# python main.py --config configs/hald_lora_imagenet.yaml
+
+output_dir: hara/imagenet
+seed: 42
+gpu: 0
+
+num_epochs: 15
+batch_size: 64
+lr: 1.0e-2
+weight_decay: 1.0e-2
+grad_clip: 1.0
+wd_lora: 1.0e-2
+wd_diag: 0.0
+classifier_lr: 1.0e-4
+wd_cls: 1.0e-2
+
+backbone: "CLIP-ViT-B/16"
+
+dataset: "ImageNet_LT"
+root: "./data/ImageNet"
+
+mda_func: "convex"
+expand: 24
+
+v:
+  lora_dim: 8
+  lora_alpha: 10.0
+  hald_lora_targets: ["q", "v", "o"]
+  hald_lora_init: "svd"
+  hald_lora_dropout_rank: 0.2
+  hald_lora_dropout_inout: 0.2
+
+group_train_tail_threshold: 20
+
+classifier: "CosineClassifier"
+classifier_scale: 25
+
+print_freq: 300
