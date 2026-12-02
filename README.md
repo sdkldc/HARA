@@ -102,7 +102,7 @@ classifier lr 1e-4, gradient clipping 1.0, seed 42.
 | CIFAR-100-LT (IR=100) | 84.54 | 88.89 | 82.94 | 81.33 |
 
 Runs are deterministic (`deterministic: True`): the ImageNet-LT result was re-run from this repository
-and reproduced the number above exactly on an NVIDIA GPU with 48 GB memory.
+and reproduced the number above exactly on an NVIDIA GPU with 48 GB of memory.
 Different GPU models or library versions may change results slightly.
 
 ## Acknowledgment
